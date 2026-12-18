@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
+import { ConsentProvider } from "./context/ConsentContext";
 import { AuthProvider } from "./context/AuthContext";
 import { JobProvider } from "./context/JobContext";
 import { CompaniesProvider } from "./contexts/CompaniesContext";
@@ -21,6 +22,10 @@ import MyJobs from "./pages/MyJobs";
 import JobApplicants from "./pages/JobApplicants";
 import Profile from "./pages/Profile";
 import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
+import Cookies from "./pages/Cookies";
+import Terms from "./pages/Terms";
+import NotFound from "./pages/NotFound";
 import Dashboard from "./pages/admin/Dashboard";
 import CompanyManagement from "./pages/admin/CompanyManagement";
 import EmployerManagement from "./pages/admin/EmployerManagement";
@@ -28,6 +33,7 @@ import ContactMessages from "./pages/admin/ContactMessages";
 
 function App() {
   return (
+    <ConsentProvider>
     <AuthProvider>
       <JobsDataProvider>
         <JobProvider>
@@ -135,6 +141,14 @@ function App() {
 
                   {/* Contact Route */}
                   <Route path="contact" element={<Contact />} />
+
+                  {/* Legal Routes */}
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="cookies" element={<Cookies />} />
+                  <Route path="terms" element={<Terms />} />
+
+                  {/* Catch-all */}
+                  <Route path="*" element={<NotFound />} />
                 </Route>
               </Routes>
             </Router>
@@ -143,6 +157,7 @@ function App() {
         </JobProvider>
       </JobsDataProvider>
     </AuthProvider>
+    </ConsentProvider>
   );
 }
 
