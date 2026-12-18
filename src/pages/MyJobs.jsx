@@ -237,7 +237,7 @@ const MyJobs = () => {
                 Start by posting your first job to attract talented candidates.
               </p>
               <Link
-                to="/employer/post-job"
+                to="/post-job"
                 className="inline-block bg-gradient-to-r from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg"
               >
                 Post a Job

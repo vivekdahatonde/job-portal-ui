@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { readStoredConsent, useConsent } from './ConsentContext'
 
 const ThemeContext = createContext()
 
@@ -13,10 +14,13 @@ export const useTheme = () => {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState('light')
   const [isInitialized, setIsInitialized] = useState(false)
+  const { preferencesAllowed } = useConsent()
 
   useEffect(() => {
-    // Initialize theme from localStorage or default to light
-    const saved = localStorage.getItem('job-portal-theme')
+    // Only read a saved theme if the user has consented to preference storage
+    const saved = readStoredConsent()?.preferences
+      ? localStorage.getItem('job-portal-theme')
+      : null
     const initialTheme = saved === 'dark' ? 'dark' : 'light'
     console.log('Initializing theme:', initialTheme)
     setTheme(initialTheme)
@@ -35,11 +39,15 @@ export const ThemeProvider = ({ children }) => {
     // Add the current theme class
     root.classList.add(theme)
     
-    // Save to localStorage
-    localStorage.setItem('job-portal-theme', theme)
-    
+    // Persist only with consent; otherwise the theme lasts for this visit only
+    if (preferencesAllowed) {
+      localStorage.setItem('job-portal-theme', theme)
+    } else {
+      localStorage.removeItem('job-portal-theme')
+    }
+
     console.log('DOM classes after update:', root.className)
-  }, [theme, isInitialized])
+  }, [theme, isInitialized, preferencesAllowed])
 
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light'
